@@ -1,4 +1,4 @@
-package com.focustimer.focus_timer.ui.navigation
+package com.focustimer.focus_timer.ui.stats
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -10,16 +10,15 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontFeature
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
-import com.focustimer.focus_timer.ui.screens.StatsViewModel
+import com.focustimer.focus_timer.core.formatDurationShort
 
 @Composable
 fun StatsScreen(navController: NavHostController) {
-    val viewModel: StatsViewModel = viewModel()
+    val viewModel: StatsViewModel = viewModel(factory = StatsViewModel.Factory)
     val totalFocusMs by viewModel.totalFocusMs.collectAsState()
     val weeklyData by viewModel.weeklyData.collectAsState()
 
@@ -114,17 +113,10 @@ fun StatCard(
                 value,
                 style = MaterialTheme.typography.headlineMedium.copy(
                     fontWeight = FontWeight.Bold,
-                    fontFeatures = listOf(FontFeature.tabularFigures())
+                    fontFeatureSettings = "tnum"
                 )
             )
             Text(label, style = MaterialTheme.typography.bodySmall)
         }
     }
-}
-
-fun formatDurationShort(ms: Long): String {
-    val totalMinutes = ms / 60000
-    val hours = totalMinutes / 60
-    val minutes = totalMinutes % 60
-    return if (hours > 0) "${hours}h${minutes}m" else "${minutes}m"
 }

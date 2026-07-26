@@ -1,4 +1,4 @@
-package com.focustimer.focus_timer.ui.navigation
+package com.focustimer.focus_timer.ui.settings
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
