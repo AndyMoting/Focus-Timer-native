@@ -1,41 +1,27 @@
-package com.focustimer.focus_timer.ui.navigation
+package com.focustimer.focus_timer.ui.home
 
-import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
-import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontFeature
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
-import com.focustimer.focus_timer.data.Task
-import com.focustimer.focus_timer.ui.screens.HomeViewModel
-import java.text.SimpleDateFormat
-import java.util.*
+import com.focustimer.focus_timer.core.formatDurationShort
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(navController: NavHostController) {
-    val viewModel: HomeViewModel = viewModel()
+    val viewModel: HomeViewModel = viewModel(factory = HomeViewModel.Factory)
     val state by viewModel.uiState.collectAsState()
 
     LazyColumn(
@@ -69,7 +55,7 @@ fun HomeScreen(navController: NavHostController) {
                         formatDurationShort(state.todayFocusMs),
                         style = MaterialTheme.typography.displayMedium.copy(
                             fontWeight = FontWeight.Bold,
-                            fontFeatures = listOf(FontFeature.tabularFigures())
+                            fontFeatureSettings = "tnum"
                         ),
                         color = MaterialTheme.colorScheme.onPrimaryContainer
                     )
@@ -123,7 +109,7 @@ fun HomeScreen(navController: NavHostController) {
                     Spacer(modifier = Modifier.width(16.dp))
                     Column(modifier = Modifier.weight(1f)) {
                         Text("番茄计时", style = MaterialTheme.typography.titleMedium)
-                        Text("25分钟专注 + 5分钟休息", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant))
+                        Text("25分钟专注 + 5分钟休息", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     FilledTonalIconButton(onClick = { }) {
                         Icon(Icons.Filled.ChevronRight, null)
@@ -160,7 +146,7 @@ fun HomeScreen(navController: NavHostController) {
                     Spacer(modifier = Modifier.width(16.dp))
                     Column(modifier = Modifier.weight(1f)) {
                         Text("自由计时", style = MaterialTheme.typography.titleMedium)
-                        Text("不计时，专注就好", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant))
+                        Text("不计时，专注就好", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     FilledTonalIconButton(onClick = { }) {
                         Icon(Icons.Filled.ChevronRight, null)
@@ -185,11 +171,4 @@ fun StatPill(label: String, value: String) {
             color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f)
         )
     }
-}
-
-fun formatDurationShort(ms: Long): String {
-    val totalMinutes = ms / 60000
-    val hours = totalMinutes / 60
-    val minutes = totalMinutes % 60
-    return if (hours > 0) "${hours}h ${minutes}m" else "${minutes}m"
 }

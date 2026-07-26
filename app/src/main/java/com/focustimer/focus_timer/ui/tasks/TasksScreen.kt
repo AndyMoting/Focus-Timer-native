@@ -1,4 +1,4 @@
-package com.focustimer.focus_timer.ui.navigation
+package com.focustimer.focus_timer.ui.tasks
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
@@ -28,12 +28,11 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import com.focustimer.focus_timer.data.Task
 import com.focustimer.focus_timer.data.TaskPriority
-import com.focustimer.focus_timer.ui.screens.TasksViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TasksScreen(navController: NavHostController) {
-    val viewModel: TasksViewModel = viewModel()
+    val viewModel: TasksViewModel = viewModel(factory = TasksViewModel.Factory)
     val tasks by viewModel.activeTasks.collectAsState()
     var inputText by remember { mutableStateOf("") }
     val haptic = LocalHapticFeedback.current
